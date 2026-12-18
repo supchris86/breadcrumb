@@ -1,0 +1,68 @@
+{
+  "name": "breadcrumb",
+  "author": "supchris86",
+  "version": "1.0.0",
+  "keywords": [
+    "pebble-app"
+  ],
+  "private": true,
+  "dependencies": {},
+  "pebble": {
+    "displayName": "Breadcrumb",
+    "uuid": "f01b2793-ce5c-4363-b40e-f3aba74aa99f",
+    "sdkVersion": "3",
+    "projectType": "native",
+    "enableMultiJS": true,
+    "targetPlatforms": [
+      "aplite",
+      "basalt",
+      "chalk",
+      "diorite",
+      "emery",
+      "flint",
+      "gabbro"
+    ],
+    "capabilities": [
+      "location",
+      "configurable"
+    ],
+    "watchapp": {
+      "watchface": false
+    },
+    "messageKeys": [
+      "CMD",
+      "STATE",
+      "ARROW",
+      "EXIT",
+      "THEN_ARROW",
+      "DIST",
+      "STREET",
+      "LEFT_M",
+      "LEFT_S",
+      "DEST",
+      "ERR",
+      "VIBE",
+      "MODE",
+      "METRIC",
+      "PLACE_COUNT",
+      "PLACE_INDEX",
+      "PLACE_NAME",
+      "PLACE_DIST",
+      "QUERY",
+      "RESULT_COUNT",
+      "RESULT_INDEX",
+      "RESULT_NAME",
+      "RESULT_DIST"
+    ],
+    "resources": {
+      "media": [
+        {
+          "type": "bitmap",
+          "name": "IMAGE_MENU_ICON",
+          "file": "images/menu_icon.png",
+          "menuIcon": true
+        }
+      ]
+    }
+  }
+}
