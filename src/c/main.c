@@ -83,7 +83,7 @@ static DictationSession *s_dictation;
 #define SOFT    PBL_IF_COLOR_ELSE(GColorArmyGreen, GColorBlack)
 #define BERRY   PBL_IF_COLOR_ELSE(GColorFolly, GColorBlack)
 
-static bool big_screen(GRect b) { return b.size.w >= 180; }   // emery and gabbro
+static bool big_screen(GRect b) { return b.size.w >= 200; }   // emery and gabbro
 
 static GFont font(const char *key) { return fonts_get_system_font(key); }
 
@@ -600,6 +600,7 @@ static void draw_trip(GContext *ctx, GRect b) {
   // Crumb, strolling along a trail of crumbs at the bottom
   int s = big ? 34 : 26;
   int by = c.origin.y + c.size.h - s / 2 - 6;
+  if (by - s / 2 - 6 < y + 18) return;   // no room on small round screens: Crumb sits this one out
   graphics_context_set_stroke_color(ctx, PBL_IF_COLOR_ELSE(GColorBrass, INK));
   for (int i = 0; i < 6; i++) {
     graphics_context_set_fill_color(ctx, CRUST);
@@ -651,7 +652,7 @@ static void send_cmd(int cmd, int key, int value) {
   app_message_outbox_send();
 }
 
-static void send_search(const char *q) {
+static void __attribute__((unused)) send_search(const char *q) {
 #ifdef BREADCRUMB_DEMO
   return;
 #endif
@@ -880,6 +881,9 @@ static void row(GContext *ctx, const Layer *cell, int icon, const char *title, c
   }
 #else
   (void)ic; (void)ix;
+#endif
+#if defined(PBL_ROUND)
+  if (!hl) sub = NULL;                             // round screens: the small line only on the row in focus
 #endif
   if (sub && sub[0]) {
     text(ctx, title, big ? FONT_KEY_GOTHIC_24_BOLD : FONT_KEY_GOTHIC_18_BOLD,
